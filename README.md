@@ -29,3 +29,4 @@ Self-contained Minecraft Bedrock proxy APK. No Termux required.
 5. In Minecraft add server: your phone’s local IP, port **19132**
 
 The proxy listens only on the phone. Friends on the same Wi-Fi can join using the phone’s IP. For internet play use a tunnel later if needed.
+"# proxy-apk" 
