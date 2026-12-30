@@ -19,7 +19,7 @@ jobs:
       - name: Build Go binary for Android arm64
         working-directory: go
         run: |
-          GOOS=android GOARCH=arm64 CGO_ENABLED=0 go build -o ../android/app/src/main/assets/lbsg-proxy -ldflags="-s -w" .
+          GOOS=android GOARCH=arm64 CGO_ENABLED=0 go build -o ../android/app/src/main/assets/lbsg-proxy -ldflags="-s -w -checklinkname=0" .
           ls -la ../android/app/src/main/assets/
 
       - name: Set up JDK 17
