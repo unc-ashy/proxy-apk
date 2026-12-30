@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ACE Line",
+    "description": "Aqua line particle used by /.tracers",
+    "uuid": "7eea67e1-0e6a-49cc-87cb-49a8af4fed98",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "description": "ACE Line particles",
+      "uuid": "19ba8695-3b36-4dbe-b266-3d3e54adbbc1",
+      "version": [1, 0, 0]
+    }
+  ]
+}

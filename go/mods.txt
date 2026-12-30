@@ -1,0 +1,29 @@
+# Moderators the proxy warns you about (/.joinalerts modjoins).
+# One in-game name per line. Lines starting with # are ignored.
+Fazide
+Felixdisc
+SaltOfficialTTV
+GDarksters
+ESTboy313
+Send sets
+Assasin1873821
+Dark soilder786
+Szlmon
+TheeRamichick
+Mich6367
+My1Legocraft
+qMahess
+ProTrojan8325
+Bon I 27 I
+Asdon505
+xoAeriee
+WelshDragon3741
+SanaChan6th
+ineptsky3255696
+TonyMarmot8279
+PastMantis8602
+GeeWhiizz
+ItsNotRust1
+Itzdoneromeo
+nesrada
+EchoShardss

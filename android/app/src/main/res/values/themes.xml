@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LBSGProxy" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#3de3d8</item>
+        <item name="colorPrimaryVariant">#2bb8ae</item>
+        <item name="colorOnPrimary">#03211f</item>
+        <item name="android:statusBarColor">#0e1011</item>
+        <item name="android:navigationBarColor">#0e1011</item>
+        <item name="android:windowBackground">#0e1011</item>
+    </style>
+</resources>

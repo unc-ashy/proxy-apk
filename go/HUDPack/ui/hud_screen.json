@@ -1,0 +1,56 @@
+{
+  "namespace": "hud",
+
+  "ace_arraylist": {
+    "type": "label",
+    "text": "#hud_actionbar_text_string",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [ -20, 25 ],
+    "color": [ 1, 1, 1, 1 ],
+    "shadow": true,
+    "layer": 101,
+    "bindings": [
+      { "binding_name": "#hud_actionbar_text_string" }
+    ]
+  },
+
+  "hud_actionbar_text": {
+    "type": "label",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [ -20, 37 ],
+    "color": [ 1, 1, 1, 1 ],
+    "shadow": true,
+    "alpha": 0,
+    "layer": 100
+  },
+
+  "hud_actionbar_text_area": {
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "size": [ "100%", "100%" ],
+    "layer": 99
+  },
+
+  "anim_item_name_text_alpha": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 0,
+    "from": 0,
+    "to": 0
+  },
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          { "ace_arraylist@hud.ace_arraylist": {} }
+        ]
+      }
+    ]
+  }
+}

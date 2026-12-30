@@ -1,0 +1,21 @@
+{
+  "active": "lifeboat",
+  "profiles": {
+    "lifeboat": {
+      "address": "mco.lbsg.net:19132",
+      "own": false
+    },
+    "own": {
+      "address": "velaris.land:19132",
+      "own": true
+    }
+  },
+  "web": {
+    "listen": "0.0.0.0:8080",
+    "proxyIp": "",
+    "siteUrl": "",
+    "logins": [
+      "5cc0259e5a1a8a10eaef10286e6e5402221595558ce92df379a2c98b84dccd55"
+    ]
+  }
+}

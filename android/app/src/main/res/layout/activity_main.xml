@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    android:background="#0e1011">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LBSG Proxy"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#3de3d8"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Proxy stopped"
+            android:textColor="#eef1ef"
+            android:paddingBottom="12dp" />
+
+        <Button
+            android:id="@+id/startStopBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Start Proxy"
+            android:backgroundTint="#3de3d8"
+            android:textColor="#03211f" />
+
+        <!-- LOGIN / REGISTER -->
+        <LinearLayout
+            android:id="@+id/loginLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Create or sign in to your account"
+                android:textColor="#98a39f"
+                android:paddingBottom="12dp" />
+
+            <EditText
+                android:id="@+id/usernameEt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username"
+                android:inputType="text"
+                android:textColor="#eef1ef"
+                android:textColorHint="#666"
+                android:backgroundTint="#3de3d8" />
+
+            <EditText
+                android:id="@+id/passwordEt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:textColor="#eef1ef"
+                android:textColorHint="#666"
+                android:backgroundTint="#3de3d8"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp">
+
+                <Button
+                    android:id="@+id/registerBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Register"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#1d2223"
+                    android:textColor="#3de3d8" />
+
+                <Button
+                    android:id="@+id/loginBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Login"
+                    android:backgroundTint="#3de3d8"
+                    android:textColor="#03211f" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- MAIN (after login) -->
+        <LinearLayout
+            android:id="@+id/mainLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:paddingTop="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Xbox Accounts"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#eef1ef"
+                android:paddingBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/accountsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#161a1b"
+                android:padding="12dp" />
+
+            <Button
+                android:id="@+id/addAccountBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Xbox Account"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#1d2223"
+                android:textColor="#3de3d8" />
+
+            <TextView
+                android:id="@+id/deviceCodeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#98a39f"
+                android:paddingTop="8dp"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Verify ID"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#eef1ef"
+                android:paddingTop="24dp"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/verifyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textColor="#eef1ef"
+                android:background="#161a1b"
+                android:padding="12dp"
+                android:fontFamily="monospace" />
+
+            <Button
+                android:id="@+id/refreshBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Refresh"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#1d2223"
+                android:textColor="#3de3d8" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
