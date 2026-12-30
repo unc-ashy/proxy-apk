@@ -516,6 +516,46 @@ func loadSource() (oauth2.TokenSource, error) {
 	return account.Source()
 }
 
+// startupPing checks that the configured real server is reachable as the proxy
+// starts. It does not block startup or retry, but makes a bad address visible
+// immediately instead of leaving it as a silent join failure.
+func startupPing(address string) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if _, err := (minecraft.RakNet{}).PingContext(ctx, address); err != nil {
+		log.Printf("[startup] could not reach server %s: %v", address, err)
+		return
+	}
+	log.Printf("[startup] server %s is reachable", address)
+}
+
+// authCheck validates the configured account before players start joining.
+// Website mode resolves accounts per player, so it has no account to preload.
+func authCheck() {
+	if site != nil {
+		return
+	}
+	if _, err := loadSource(); err != nil {
+		log.Printf("[startup] account not ready: %v", err)
+		return
+	}
+	log.Println("[startup] account authentication is ready")
+}
+
+// dialServer opens an authenticated Minecraft connection to the target server.
+func dialServer(src oauth2.TokenSource, cd *login.ClientData, target string) (*minecraft.Conn, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), dialTimeout)
+	defer cancel()
+	dialer := minecraft.Dialer{
+		TokenSource: src,
+		ErrorLog:    slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelDebug})),
+	}
+	if cd != nil {
+		dialer.ClientData = *cd
+	}
+	return dialer.DialContext(ctx, "raknet", target)
+}
+
 // packFetcher gets the server's resource packs for every joining player.
 type packFetcher struct {
 	addr string
@@ -523,7 +563,7 @@ type packFetcher struct {
 
 	mu     sync.Mutex
 	last   []*resource.Pack // the packs of the most recent successful fetch
-	lastAt time.Time       // when that fetch happened
+	lastAt time.Time        // when that fetch happened
 }
 
 // packReuse is how long the packs of the last fetch are reused for the next
